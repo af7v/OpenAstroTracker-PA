@@ -8,6 +8,11 @@ User=oat-pa
 Group=oat-pa
 WorkingDirectory=/opt/oat-web-pa
 Environment="PATH=/opt/oat-web-pa/venv/bin:/usr/bin"
+# astropy (and other libs) write a config/cache dir under $HOME on import.
+# ProtectHome=true hides the real home, so point HOME at a writable state dir.
+Environment="HOME=/var/lib/oat-web-pa"
+Environment="XDG_CONFIG_HOME=/var/lib/oat-web-pa/.config"
+Environment="XDG_CACHE_HOME=/var/lib/oat-web-pa/.cache"
 ExecStart=/opt/oat-web-pa/venv/bin/python app.py
 Restart=on-failure
 RestartSec=5
@@ -16,7 +21,7 @@ RestartSec=5
 NoNewPrivileges=true
 ProtectSystem=strict
 ProtectHome=true
-ReadWritePaths=/var/lib/oat-web-pa/captures
+ReadWritePaths=/var/lib/oat-web-pa
 PrivateTmp=false
 
 [Install]

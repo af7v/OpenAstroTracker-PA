@@ -1,3 +1,14 @@
+oat-web-pa (1.1.1-1) stable; urgency=medium
+
+  * Fix service crash on startup when astropy tried to create its config/cache
+    dir under a home the hardened unit blocks (PermissionError). Point HOME at
+    /var/lib/oat-web-pa via the service unit and create the dir in postinst.
+  * Broaden ReadWritePaths to /var/lib/oat-web-pa.
+  * plate_solver: degrade gracefully (ASTROPY_AVAILABLE=False) if the astropy
+    import raises OSError, instead of taking down the app.
+
+ -- Bert Nielson <bert.nielson@cylentra.com>  Wed, 15 Jul 2026 22:16:00 +0000
+
 oat-web-pa (1.0.0-1) stable; urgency=medium
 
   * Initial release

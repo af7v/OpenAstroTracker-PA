@@ -26,9 +26,13 @@ case "$1" in
         "$OAT_DIR/venv/bin/pip" install --upgrade pip
         "$OAT_DIR/venv/bin/pip" install -r "$OAT_DIR/requirements.txt"
 
-        # Create capture directory
+        # Create state directory (also serves as HOME for the service so
+        # libraries like astropy can write their config/cache dirs) and the
+        # capture subdirectory.
         mkdir -p /var/lib/oat-web-pa/captures
-        chown "$OAT_USER:$OAT_USER" /var/lib/oat-web-pa/captures
+        mkdir -p /var/lib/oat-web-pa/.config
+        mkdir -p /var/lib/oat-web-pa/.cache
+        chown -R "$OAT_USER:$OAT_USER" /var/lib/oat-web-pa
 
         # Set ownership
         chown -R "$OAT_USER:$OAT_USER" "$OAT_DIR"

@@ -24,6 +24,12 @@ try:
 except ImportError:
     ASTROPY_AVAILABLE = False
     logging.warning("astropy not available - WCS parsing limited")
+except OSError as e:
+    # astropy touches a config/cache dir under $HOME on import; a locked-down
+    # service environment can make that raise PermissionError (an OSError, not
+    # ImportError). Degrade gracefully instead of taking down the whole app.
+    ASTROPY_AVAILABLE = False
+    logging.warning(f"astropy import failed ({e}) - WCS parsing limited")
 
 import config
 
